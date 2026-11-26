@@ -13,22 +13,19 @@ const LINE =
   'Rename Saturn to "The Solar System\'s Fidget Spinner" — it just sits there spinning its rings all day while doing absolutely no work.';
 
 // --- Validation gate -------------------------------------------------------
-if (typeof LINE !== "string" || LINE.length === 0) {
-  console.error("error: LINE must not be empty");
-  process.exit(1);
+function validateLine(line: string): void {
+  if (typeof line !== "string" || line.length === 0) {
+    throw new Error("LINE must not be empty.");
+  }
+  if (line.includes("\n") || line.includes("\r")) {
+    throw new Error("LINE must be a single line.");
+  }
+  if (line.length > 200) {
+    throw new Error(`LINE is ${line.length} characters, over the 200 limit.`);
+  }
 }
-if (LINE.includes("\n") || LINE.includes("\r")) {
-  console.error("error: LINE must be a single line");
-  process.exit(1);
-}
-if (LINE.length > 200) {
-  console.error(`error: LINE is ${LINE.length} characters, over the 200 limit`);
-  process.exit(1);
-}
-if (LINE.length < 1) {
-  console.error("error: LINE is too short");
-  process.exit(1);
-}
+
+validateLine(LINE);
 
 // --- Output ----------------------------------------------------------------
 const outDir = "/output";
